@@ -8,6 +8,26 @@ const initialState = {
 
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await fetch('https://dummyjson.com/products')
+
+      if (!response.ok) {
+        return rejectWithValue(`Failed to fetch products (${response.status})`)
+      }
+
+      const data = await response.json()
+      return data.products
+    } catch (error) {
+      return rejectWithValue(
+        error.message || 'Network error while fetching products',
+      )
+    }
+  },
+)
+
+/*export const fetchProducts = createAsyncThunk(
+  'products/fetchProducts',
 
   async () => {
     const response = await fetch('https://dummyjson.com/products')
@@ -16,7 +36,7 @@ export const fetchProducts = createAsyncThunk(
 
     return data.products
   },
-)
+)*/
 
 const productSlice = createSlice({
   name: 'products',

@@ -7,3 +7,6 @@ src.zip
 # Local environment/OS garbage files
 .DS_Store
 Thumbs.db
+
+# Build output
+dist/
